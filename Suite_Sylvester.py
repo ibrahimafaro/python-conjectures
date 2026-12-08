@@ -26,10 +26,14 @@ def suite_sylvester() :
          lim = lim + 1/sn
     # Approximation
     E = 1.26408
-    print(f"La prédiction du terme suivant est : s_{k} : {E**2**(n+1)}")
+    try :
+      approximation = E**(2**(n+1))
+    except OverflowError :
+      approximation = "trop grande pour être calculée"
+    print(f"La prédiction du terme suivant est : s_{k} : {approximation}")
     check = input("Voulez-vous comparer la valeur exacte à celle approximative (oui/non) ?").strip()
     if check in ["non","Non","NON","No"] :
       print("D'accord. \n Merci")
     else :
-      print(f"Valeur exacte : {sn} | Valeur approximative : {E**2**(n+1)}")
+      print(f"Valeur exacte : {sn} | Valeur approximative : {approximation}")
   return
